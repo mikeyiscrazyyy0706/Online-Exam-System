@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Online Examination System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+
+<body>
+
+
+    <!-- ==========================================
+         CANDIDATE NAME SCREEN
+    =========================================== -->
+
+    <div
+        id="candidateScreen"
+        class="candidate-screen"
+    >
+
+        <div class="candidate-card">
+
+            <div class="college-logo large-logo">
+                TP
+            </div>
+
+            <span class="welcome-label">
+                ONLINE EXAMINATION
+            </span>
+
+            <h1>
+                Welcome to the Examination
+            </h1>
+
+            <p>
+                Enter your name below to continue
+                to the programming assessment.
+            </p>
+
+
+            <div class="name-input-box">
+
+                <label for="candidateInput">
+                    Candidate Name
+                </label>
+
+                <input
+                    type="text"
+                    id="candidateInput"
+                    placeholder="Enter your full name"
+                    autocomplete="off"
+                    maxlength="50"
+                >
+
+                <small id="nameError">
+                    Please enter your name.
+                </small>
+
+            </div>
+
+
+            <button
+                id="startExamButton"
+                class="start-exam-button"
+            >
+                Continue to Exam →
+            </button>
+
+
+            <div class="exam-info">
+
+                <div>
+                    <strong>20</strong>
+                    <span>Questions</span>
+                </div>
+
+                <div>
+                    <strong>20</strong>
+                    <span>Minutes</span>
+                </div>
+
+                <div>
+                    <strong>MCQ</strong>
+                    <span>Format</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         EXAM APPLICATION
+         
+         Hidden until candidate enters name.
+    =========================================== -->
+
+    <div
+        id="examApplication"
+        class="hidden"
+    >
+
+
+        <!-- ======================================
+             EXAM HEADER
+        ======================================= -->
+
+        <header class="exam-header">
+
+            <div class="college-brand">
+
+                <div class="college-logo">
+                    TP
+                </div>
+
+                <div>
+
+                    <h1>
+                        Test Portal
+                    </h1>
+
+                    <span>
+                        Online Assessment System
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="candidate-info">
+
+                <div
+                    class="candidate-avatar"
+                    id="candidateAvatar"
+                >
+                    S
+                </div>
+
+                <div>
+
+                    <strong id="candidateName">
+                        Student
+                    </strong>
+
+                    <span>
+                        Programming Basics
+                    </span>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- ======================================
+             MAIN EXAM AREA
+        ======================================= -->
+
+        <main class="exam-container">
+
+
+            <!-- EXAM INFORMATION -->
+
+            <section class="exam-info-bar">
+
+                <div>
+
+                    <span class="exam-label">
+                        ONLINE EXAMINATION
+                    </span>
+
+                    <h2>
+                        Programming Fundamentals
+                    </h2>
+
+                    <p>
+                        20 questions • Basic Programming & C
+                    </p>
+
+                </div>
+
+
+                <div class="timer-box">
+
+                    <span>
+                        Time Remaining
+                    </span>
+
+                    <strong id="timer">
+                        20:00
+                    </strong>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- PROGRESS -->
+
+            <section class="progress-section">
+
+                <div class="progress-text">
+
+                    <span>
+                        Exam Progress
+                    </span>
+
+                    <strong id="progressText">
+                        0 / 20 answered
+                    </strong>
+
+                </div>
+
+
+                <div class="progress-background">
+
+                    <div
+                        id="progressBar"
+                        class="progress-fill"
+                    ></div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- EXAM CONTENT -->
+
+            <section class="exam-layout">
+
+
+                <!-- QUESTION AREA -->
+
+                <div class="question-area">
+
+                    <div class="question-header">
+
+                        <div>
+
+                            <span
+                                id="questionNumber"
+                                class="question-number"
+                            >
+                                Question 1 of 20
+                            </span>
+
+                            <span
+                                id="reviewLabel"
+                                class="review-label hidden"
+                            >
+                                Marked for Review
+                            </span>
+
+                        </div>
+
+
+                        <button
+                            id="markReviewButton"
+                            class="review-button"
+                        >
+                            ☆ Mark for Review
+                        </button>
+
+                    </div>
+
+
+
+                    <div class="question-card">
+
+                        <h3 id="questionText">
+                            Question will appear here.
+                        </h3>
+
+
+                        <div
+                            id="optionsContainer"
+                            class="options-container"
+                        >
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="question-navigation">
+
+                        <button
+                            id="previousButton"
+                            class="navigation-button secondary"
+                        >
+                            ← Previous
+                        </button>
+
+
+                        <button
+                            id="nextButton"
+                            class="navigation-button primary"
+                        >
+                            Next →
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- QUESTION SIDEBAR -->
+
+                <aside class="question-sidebar">
+
+                    <div class="sidebar-header">
+
+                        <h3>
+                            Questions
+                        </h3>
+
+                        <span>
+                            20 Total
+                        </span>
+
+                    </div>
+
+
+                    <div class="legend">
+
+                        <div>
+                            <span
+                                class="legend-dot answered"
+                            ></span>
+
+                            Answered
+                        </div>
+
+                        <div>
+                            <span
+                                class="legend-dot unanswered"
+                            ></span>
+
+                            Unanswered
+                        </div>
+
+                        <div>
+                            <span
+                                class="legend-dot review"
+                            ></span>
+
+                            Review
+                        </div>
+
+                    </div>
+
+
+                    <div
+                        id="questionPalette"
+                        class="question-palette"
+                    >
+                    </div>
+
+
+                    <button
+                        id="submitButton"
+                        class="submit-button"
+                    >
+                        Submit Exam
+                    </button>
+
+
+                    <p class="submit-note">
+                        Review your answers before submitting.
+                    </p>
+
+                </aside>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         SUBMIT CONFIRMATION MODAL
+    =========================================== -->
+
+    <div
+        id="submitModal"
+        class="modal-overlay hidden"
+    >
+
+        <div class="modal-card">
+
+            <button
+                id="closeModal"
+                class="close-button"
+            >
+                ×
+            </button>
+
+            <div class="modal-icon">
+                ?
+            </div>
+
+            <h2>
+                Submit your exam?
+            </h2>
+
+            <p>
+                You have answered
+                <strong id="modalAnswered">0</strong>
+                out of
+                <strong>20</strong>
+                questions.
+            </p>
+
+            <div class="modal-warning">
+
+                <strong>
+                    Before submitting
+                </strong>
+
+                <span>
+                    Unanswered questions will be marked
+                    as incorrect.
+                </span>
+
+            </div>
+
+            <div class="modal-actions">
+
+                <button
+                    id="cancelSubmit"
+                    class="modal-secondary"
+                >
+                    Continue Exam
+                </button>
+
+                <button
+                    id="confirmSubmit"
+                    class="modal-primary"
+                >
+                    Submit Exam
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ==========================================
+         RESULT SCREEN
+    =========================================== -->
+
+    <div
+        id="resultScreen"
+        class="result-screen hidden"
+    >
+
+        <div class="result-container">
+
+
+            <div class="result-header">
+
+                <div class="result-success-icon">
+                    ✓
+                </div>
+
+                <span class="result-label">
+                    EXAM COMPLETED
+                </span>
+
+                <h1>
+                    Your Result
+                </h1>
+
+                <p>
+                    Your examination has been successfully
+                    submitted.
+                </p>
+
+            </div>
+
+
+
+            <!-- SCORE -->
+
+            <div class="score-card">
+
+                <div class="score-circle">
+
+                    <strong id="percentageResult">
+                        0%
+                    </strong>
+
+                    <span>
+                        Score
+                    </span>
+
+                </div>
+
+
+                <div class="score-details">
+
+                    <div>
+
+                        <span>
+                            Total Questions
+                        </span>
+
+                        <strong id="totalQuestionsResult">
+                            20
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Attempted
+                        </span>
+
+                        <strong id="attemptedResult">
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Correct
+                        </span>
+
+                        <strong
+                            id="correctResult"
+                            class="green-text"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Wrong
+                        </span>
+
+                        <strong
+                            id="wrongResult"
+                            class="red-text"
+                        >
+                            0
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            Unanswered
+                        </span>
+
+                        <strong id="unansweredResult">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- PERFORMANCE -->
+
+            <div class="performance-card">
+
+                <div class="performance-icon">
+                    ★
+                </div>
+
+                <div>
+
+                    <h3 id="performanceTitle">
+                        Good effort!
+                    </h3>
+
+                    <p id="performanceMessage">
+                        Keep practicing and continue improving
+                        your programming fundamentals.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- DETAILED REVIEW -->
+
+            <section class="answer-review">
+
+                <div class="review-header">
+
+                    <div>
+
+                        <span class="result-label">
+                            DETAILED REVIEW
+                        </span>
+
+                        <h2>
+                            Question-wise Result
+                        </h2>
+
+                    </div>
+
+                    <span
+                        id="reviewCount"
+                        class="review-count"
+                    >
+                        20 Questions
+                    </span>
+
+                </div>
+
+
+                <div
+                    id="answerReviewContainer"
+                    class="answer-review-list"
+                >
+                </div>
+
+            </section>
+
+
+
+            <div class="result-actions">
+
+                <button
+                    id="restartExamButton"
+                    class="restart-button"
+                >
+                    Take Exam Again
+                </button>
+
+                <button
+                    id="backHomeButton"
+                    class="home-button"
+                >
+                    Back to Home
+                </button>
+
+            </div>
+
+
+            <p class="result-footer">
+                Test Portal • Online Assessment System
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- TOAST -->
+
+    <div
+        id="toast"
+        class="toast hidden"
+    ></div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
